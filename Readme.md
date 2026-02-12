@@ -1,206 +1,174 @@
-# 📝 Notes API --- Production Ready Backend (Prisma + Express)
 
-A production-style backend Notes API built with **Node.js, Express,
-Prisma, and PostgreSQL (Neon)**.\
-This project demonstrates real-world backend architecture including
-authentication, pagination, validation, and many-to-many relations.
-<<<<<<< HEAD
-=======
+# 💳 Wallet System API — Prisma + PostgreSQL
 
-------------------------------------------------------------------------
+A transaction-safe wallet backend built with **Node.js, Express, Prisma, and PostgreSQL**.
+
+This project demonstrates real-world backend concepts like:
+
+- atomic balance updates  
+- database transactions  
+- race-condition prevention  
+- pagination & filtering  
+- relational database modeling  
+
+---
 
 ## 🚀 Features
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
 
-### 🔐 Authentication
+### 🔐 Authentication Required
+All routes require logged-in user.
 
-<<<<<<< HEAD
-## 🚀 Features
+### 💸 Transfer Money
+- Send money between users
+- Atomic balance updates
+- Prevents race conditions
+- Rolls back if any step fails
 
-### 🔐 Authentication
+### 💰 Balance API
+Get current wallet balance.
 
-- JWT-based auth middleware\
-- Protected routes\
-- User-specific data access
+### 📜 Transaction History
+- Sent transactions  
+- Received transactions  
+- Pagination  
+- Filters  
 
-### 🗂 Notes CRUD
+---
 
-- Create note\
-- Update note\
-- Delete note\
-- Get single note\
-- Get all notes
+## 🧱 Tech Stack
 
-### 🏷 Tags System (Many-to-Many)
+- Node.js  
+- Express.js  
+- Prisma ORM  
+- PostgreSQL  
+- JWT Authentication  
 
-- Add tags while creating notes\
-- Auto-create tag if not exists\
-- Connect existing tags\
-- Filter notes by tag
+---
 
-### 🔎 Query Features
+## 🗂 Project Structure
 
-- Search notes by title\
-- Filter by tag\
-- Pagination (`page`, `limit`)\
-- Sorting (`asc` / `desc`)\
-- Total pages & total count
+```
+src/
+ ├── controllers/
+ │     wallet.controller.js
+ │
+ ├── routes/
+ │     wallet.routes.js
+ │
+ ├── middleware/
+ │     auth.middleware.js
+ │
+ ├── db.js
+ └── index.js
+```
 
-### 🛡 Validation
+---
 
-- Zod validation for body & query\
-- Prevent invalid input
-=======
--   JWT-based auth middleware\
--   Protected routes\
--   User-specific data access
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
+## 🧠 Database Schema
 
-### 🗂 Notes CRUD
+### User
+- id
+- username
+- email
+- password
+- balance
 
-<<<<<<< HEAD
-## 🛠 Tech Stack
+### Transaction
+- id  
+- senderId  
+- receiverId  
+- amount  
+- createdAt  
 
-- Node.js\
-- Express\
-- Prisma ORM\
-- PostgreSQL (Neon)\
-- JWT Authentication\
-- Zod Validation
-=======
--   Create note\
--   Update note\
--   Delete note\
--   Get single note\
--   Get all notes
+Relations:
+- One user → many sent transactions  
+- One user → many received transactions  
 
-### 🏷 Tags System (Many-to-Many)
+---
 
--   Add tags while creating notes\
--   Auto-create tag if not exists\
--   Connect existing tags\
--   Filter notes by tag
+## 🔄 Atomic Transfer Logic
 
-### 🔎 Query Features
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
+Transfers are wrapped in:
 
--   Search notes by title\
--   Filter by tag\
--   Pagination (`page`, `limit`)\
--   Sorting (`asc` / `desc`)\
--   Total pages & total count
+```
+prisma.$transaction()
+```
 
-<<<<<<< HEAD
-## 📂 Project Structure
+If any step fails:
+- sender balance rollback  
+- receiver balance rollback  
+- transaction not saved  
 
-    src/
-     ├─ controllers/
-     │   └─ notes.controller.js
-     ├─ routes/
-     │   └─ notes.routes.js
-     ├─ middleware/
-     │   └─ auth.middleware.js
-     ├─ validators/
-     │   └─ note.validator.js
-     ├─ db.js
-     └─ server.js
-=======
-### 🛡 Validation
+Ensures **data consistency**.
 
--   Zod validation for body & query\
--   Prevent invalid input
+---
 
-------------------------------------------------------------------------
+## 🛣 API Routes
 
-## 🛠 Tech Stack
+### Transfer Money
+```
+POST /api/wallet/transfer
+```
 
--   Node.js\
--   Express\
--   Prisma ORM\
--   PostgreSQL (Neon)\
--   JWT Authentication\
--   Zod Validation
+Body:
+```json
+{
+  "receiverId": "USER_ID",
+  "amount": 300
+}
+```
 
-------------------------------------------------------------------------
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
+### Get Balance
+```
+GET /api/wallet/balance
+```
 
-## 📂 Project Structure
+### Get Transactions
+```
+GET /api/wallet/transactions
+```
 
-<<<<<<< HEAD
-## 📡 API Endpoints
+#### Pagination
+```
+/transactions?page=1&limit=5
+```
 
-### Auth
+#### Filters
+```
+/transactions?type=sent
+/transactions?type=received
+```
 
-POST /api/auth/signup\
-POST /api/auth/login
-
-### Notes
-
-POST /api/notes\
-GET /api/notes\
-GET /api/notes/:id\
-PUT /api/notes/:id\
-DELETE /api/notes/:id
-=======
-    src/
-     ├─ controllers/
-     │   └─ notes.controller.js
-     ├─ routes/
-     │   └─ notes.routes.js
-     ├─ middleware/
-     │   └─ auth.middleware.js
-     ├─ validators/
-     │   └─ note.validator.js
-     ├─ db.js
-     └─ server.js
-
-------------------------------------------------------------------------
-
-## 📡 API Endpoints
-
-### Auth
-
-POST /api/auth/signup\
-POST /api/auth/login
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
-
-### Notes
-
-<<<<<<< HEAD
-## 🔎 Query Examples
-
-=======
-POST /api/notes\
-GET /api/notes\
-GET /api/notes/:id\
-PUT /api/notes/:id\
-DELETE /api/notes/:id
-
-------------------------------------------------------------------------
-
-## 🔎 Query Examples
-
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
-GET /api/notes?page=2&limit=5\
-GET /api/notes?search=physics\
-GET /api/notes?tag=study\
-GET /api/notes?tag=study&search=phy&page=1&limit=5&sort=desc
-
-------------------------------------------------------------------------
+---
 
 ## ⚙️ Setup
 
-npm install\
-npx prisma generate\
-npx prisma db push\
-npm run dev
+### Install dependencies
+```
+npm install
+```
 
-<<<<<<< HEAD
+### Run migrations
+```
+npx prisma migrate dev
+```
+
+### Start server
+```
+npm run dev
+```
+
 ---
-=======
-------------------------------------------------------------------------
->>>>>>> ef4c185668aee44faaa83f650279de827e4cb0a6
+
+## 🎯 What This Project Demonstrates
+
+- Transactions in Prisma  
+- Atomic updates  
+- Race condition handling  
+- Relational DB design  
+- Pagination queries  
+
+---
 
 ## 👨‍💻 Author
-
-Backend portfolio project demonstrating production-ready API design.
+Backend practice project using Prisma + SQL.
